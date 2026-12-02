@@ -22,4 +22,35 @@ def part1():
 
 
 
+
+
+def part2():
+    file = open("day2input.txt", 'r')
+    directions = file.read()
+    directions=directions.strip()
+    waypoints = ['r','o','y','g','b','v']
+    distance = 0
+    lastPlacement = 0
+    directionsNew = ""
+    for index in range(6):
+        negIndex = -index
+        numOfChar = directions.count(waypoints[negIndex])
+        directionsNew = directionsNew+(waypoints[negIndex]*numOfChar)
+    for char in directionsNew:
+            i = lastPlacement
+            if(waypoints[i]==char):
+                distance+=(len(waypoints))
+            while(waypoints[i] != char):
+                if(i != 5):
+                    i += 1
+                    distance += 1
+                else:
+                    i = 0
+                    distance+=1
+            lastPlacement = i
+    print("The distance is: ",distance)
+
+
+
 part1()
+part2()
