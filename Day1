@@ -1,0 +1,60 @@
+def lowest():
+    file = open('day1input.txt','r')
+    mostPopular = 0
+    result = 1
+    numbersList = []
+    amountOfNumber = []
+    lines = file.readlines()
+
+    for line in lines:
+        num = int(line)
+        if(num not in numbersList):
+            numbersList.append(num)
+            index = numbersList.index(num)
+            amountOfNumber.append(1)
+        else:
+            index = numbersList.index(num)
+            amountOfNumber[index] = amountOfNumber[index]+1
+
+    for i in range(3):
+        lowest = amountOfNumber.index(min(amountOfNumber))
+        mostPopular = numbersList[lowest]
+        result = result * mostPopular
+        amountOfNumber.pop(lowest)
+        numbersList.pop(lowest)
+    print(result)
+    file.close()
+
+
+
+def highest():
+    file = open('day1input.txt','r')
+    mostPopular = 0
+    result = 1
+    numbersList = []
+    amountOfNumber = []
+    lines = file.readlines()
+
+    for line in lines:
+        num = int(line)
+        if(num not in numbersList):
+            numbersList.append(num)
+            index = numbersList.index(num)
+            amountOfNumber.append(1)
+        else:
+            index = numbersList.index(num)
+            amountOfNumber[index] = amountOfNumber[index]+1
+
+    for i in range(3):
+        highest = amountOfNumber.index(max(amountOfNumber))
+        mostPopular = numbersList[highest]
+        result = result * mostPopular
+        amountOfNumber.pop(highest)
+        numbersList.pop(highest)
+    print(result)
+    file.close()
+
+
+
+highest()
+lowest()
