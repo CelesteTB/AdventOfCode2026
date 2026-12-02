@@ -8,12 +8,7 @@ def part1():
     for char in directions:
         i = lastPlacement
         if(waypoints[i]==char):
-            if(i!=5):
-                i+=1
-                distance+=1
-            else:
-                i=0
-                distance+=1
+            distance+=(len(waypoints))
         while(waypoints[i] != char):
             if(i != 5):
                 i += 1
