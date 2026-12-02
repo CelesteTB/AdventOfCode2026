@@ -49,6 +49,7 @@ def part2():
                     distance+=1
             lastPlacement = i
     print("The distance is: ",distance)
+    file.close()
 
 
 
