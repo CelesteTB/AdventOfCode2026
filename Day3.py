@@ -41,27 +41,40 @@ def part2():
             treeList.append((curRow.index('#',lastFound+1),key2))
             lastFound = curRow.index('#',lastFound+1)
 
-                
+    forestLength = len(forest)        
     foundSquares = []                
     for i in treeList:
         xShift = 0
         yShift = 0
         currenti = treeList.index(i)
         for tree in treeList[currenti+1:]:
-            xShift = abs(i[0]-tree[0])
+            xShift = i[0]-tree[0]
             yShift = abs(i[1]-tree[1])
             if (yShift == 0):
-                if(i[1]+xShift < len(forest)):
-                    if(forest[i[1]+xShift][0] == '#' and forest[i[1]+xShift][0] == '#'):
-                        amountOfSquares+=1
-            else:
-                if(i[1]+xShift < len(forest)-1 and i[0]+yShift < len(forest)-1 and tree[1]+xShift < len(forest)-1 and tree[0]+yShift < len(forest)-1): 
-                    tree3 = (i[1]+xShift,i[0]+yShift)
-                    tree4 = (tree[1]+xShift,tree[0]+yShift)
+                if(i[1]+abs(xShift) < len(forest)):
+                    tree3 = (i[0]+yShift,i[1]+abs(xShift))
+                    tree4 = (tree[0]+yShift,tree[1]+abs(xShift))
                     if(forest[tree3[1]][tree3[0]] == "#" and forest[tree4[1]][tree4[0]] == "#"):
                         if(sorted([i,tree,tree3,tree4]) not in foundSquares):
                             amountOfSquares +=1
                             foundSquares.append(sorted([i,tree,tree3,tree4]))
+            else:
+                if(xShift < 0):
+                    if(tree[1]+abs(xShift) < forestLength and i[1]+ abs(xShift) < forestLength and tree[0]-yShift > -1 and i[0]-yShift > -1):
+                        tree3 = (i[0]-yShift,i[1]+abs(xShift))
+                        tree4 = (tree[0]-yShift,tree[1]+abs(xShift))
+                        if(forest[tree3[1]][tree3[0]] == "#" and forest[tree4[1]][tree4[0]] == "#"):
+                            if(sorted([i,tree,tree3,tree4]) not in foundSquares):
+                                amountOfSquares +=1
+                                foundSquares.append(sorted([i,tree,tree3,tree4]))
+                else:
+                    if(i[1]+xShift < forestLength and i[0]+yShift < forestLength and tree[1]+xShift < forestLength and tree[0]+yShift < forestLength): 
+                        tree3 = (i[0]+yShift,i[1]+xShift)
+                        tree4 = (tree[0]+yShift,tree[1]+xShift)
+                        if(forest[tree3[1]][tree3[0]] == "#" and forest[tree4[1]][tree4[0]] == "#"):
+                            if(sorted([i,tree,tree3,tree4]) not in foundSquares):
+                                amountOfSquares +=1
+                                foundSquares.append(sorted([i,tree,tree3,tree4]))
                     
                         
     print("The amount of squares are: ", amountOfSquares)                
