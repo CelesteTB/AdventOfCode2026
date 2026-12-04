@@ -12,7 +12,7 @@ def part1():
         for char in row:
             if (char == '#'):
                 spaceFromTree = 1
-                for i in range(charIndex+1,len(row)-charIndex-1):
+                for i in range(charIndex+1,len(row)):
                     current = row[i]
                     if(current == '#'):
                         if(key+spaceFromTree < len(forest)):
